@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Short Video Maker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .status {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        .status-label {
+            font-weight: 600;
+            color: #333;
+        }
+        .status-value {
+            font-weight: 500;
+        }
+        .online {
+            color: #4caf50;
+        }
+        .offline {
+            color: #f44336;
+        }
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            margin-right: 10px;
+            transition: transform 0.2s;
+        }
+        .button:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Short Video Maker</h1>
+        <p>Welcome! Your video creation platform is loading.</p>
+        
+        <div class="status">
+            <div class="status-item">
+                <span class="status-label">Backend API:</span>
+                <span class="status-value" id="backend-status">Checking...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Frontend:</span>
+                <span class="status-value online">✓ Online</span>
+            </div>
+        </div>
+
+        <button class="button" onclick="checkBackend()">Check Backend</button>
+        <button class="button" onclick="openDocs()">API Docs</button>
+    </div>
+
+    <script>
+        function checkBackend() {
+            fetch('http://localhost:8000/health')
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('backend-status').textContent = '✓ Online';
+                    document.getElementById('backend-status').className = 'status-value online';
+                    alert('Backend is running! ✓');
+                })
+                .catch(err => {
+                    document.getElementById('backend-status').textContent = '✗ Offline';
+                    document.getElementById('backend-status').className = 'status-value offline';
+                    alert('Backend is not running. Start it with: python main.py');
+                });
+        }
+
+        function openDocs() {
+            window.open('http://localhost:8000/docs', '_blank');
+        }
+
+        // Auto-check on load
+        window.addEventListener('load', checkBackend);
+    </script>
+</body>
+</html>
